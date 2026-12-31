@@ -1,5 +1,9 @@
 # Changelog
 
+## 26.1.2.2
+### Fixed
+- Fixed the build pipeline
+
 ## 26.1.1.0
 ### Added
 - Added neoforge:furnace_fuels data map for coal compressed blocks

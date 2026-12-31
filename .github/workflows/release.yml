@@ -2,64 +2,21 @@ name: Release
 
 on:
   push:
-    branches:
-      - '!dev/**'
-  workflow_dispatch:
+    tags:
+      - "v*"
 
 permissions:
   contents: write
 
 jobs:
   build:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Java
-        uses: actions/setup-java@v4
-        with:
-          java-version: '25'
-          distribution: 'temurin'
-
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
-
-      - name: Build
-        run: ./gradlew build -PbuildNumber=${{ github.run_number }} -PdefaultBranch=${{ github.ref_name }}
-
-      - name: Upload artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: Compressium
-          path: build/libs/*.jar
-          retention-days: 5
-
-  publish-curseforge:
-    needs: build
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Download artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: Compressium
-          path: build/libs/
-
-      - name: Setup Java
-        uses: actions/setup-java@v4
-        with:
-          java-version: '25'
-          distribution: 'temurin'
-
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
-
-      - name: Publish to CurseForge
-        run: ./gradlew publishCurseforge
-        env:
-          CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
+    if: |
+      !contains(github.event.head_commit.message, '[ciskip]')
+    uses: nanite/workflows/.github/workflows/release.yml@v1.3
+    with:
+      java-version: 25
+      gradle-tasks: build publish publishMods
+    secrets:
+      nanite-token: ${{ secrets.NANITE_DEPLOY }}
+      curse-token: ${{ secrets.CURSE_DEPLOY }}
+      github-token: ${{ secrets.GITHUB_TOKEN }}

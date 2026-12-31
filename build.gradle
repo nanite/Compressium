@@ -10,15 +10,7 @@ tasks.named('wrapper', Wrapper).configure {
     distributionType = Wrapper.DistributionType.BIN
 }
 
-// Parse minecraft_version to create mod_version
-// 26.1 → 26.1.0.{build}, 26.1.1 → 26.1.1.{build}
-def mcVersionParts = minecraft_version.tokenize('.')
-def modVersionBase = mcVersionParts.size() == 2 ? "${mcVersionParts[0]}.${mcVersionParts[1]}.0" : minecraft_version
-
-// Use passed buildNumber or default to local
-def buildNumber = project.hasProperty('buildNumber') ? project.buildNumber : 'local'
-
-version = "${modVersionBase}.${buildNumber}"
+version = mod_version
 
 group = mod_group_id
 
@@ -108,12 +100,12 @@ publishing {
     }
 
     repositories {
-        if (ENV.NANITE_DEPLOY) {
+        if (ENV.NANITE_TOKEN) {
             maven {
                 url "https://maven.nanite.dev/releases"
                 credentials {
                     username = "nanite"
-                    password = "${ENV.NANITE_DEPLOY}"
+                    password = "${ENV.NANITE_TOKEN}"
                 }
             }
         }
@@ -131,30 +123,44 @@ idea {
     }
 }
 
+// The CHANGELOG.md section for this version, so each release only posts its own notes
+def releaseNotes = providers.provider {
+    def section = file("CHANGELOG.md").text.split(/(?m)^## /).find { it.readLines()[0]?.trim() == mod_version }
+    if (section == null) {
+        throw new GradleException("CHANGELOG.md has no '## ${mod_version}' section")
+    }
+    section.substring(section.indexOf('\n') + 1).trim()
+}
+
 publishMods {
+    // Local runs without a token are dry runs. In CI a missing token fails the release instead.
+    dryRun = !ENV.CURSE_TOKEN && !ENV.CI
+
     file = jar.archiveFile
+    version = project.version
+    displayName = "Compressium ${project.version}"
     type = STABLE
     modLoaders.add("neoforge")
+    changelog = releaseNotes
 
     github {
         accessToken = providers.environmentVariable("GITHUB_TOKEN")
         repository = "nanite/Compressium"
-        commitish = project.hasProperty('defaultBranch') ? project.defaultBranch : "dev/26.1"
-        tagName = "v26.1"
-        changelog = file("CHANGELOG.md").text
+        tagName = "v${project.version}"
+        commitish = providers.environmentVariable("GITHUB_SHA").orElse(minecraft_version)
     }
 
     curseforge {
-        projectId = "342929"
-        accessToken = providers.environmentVariable("CURSEFORGE_API_KEY")
-        minecraftVersions.add("26.1")
+        projectId = curseforge_id
+        projectSlug = "compressium"
+        accessToken = providers.environmentVariable("CURSE_TOKEN")
+        supported_minecraft_versions.split(",").each {
+            minecraftVersions.add(it.trim())
+        }
 
         javaVersions.add(JavaVersion.VERSION_25)
         clientRequired = true
         serverRequired = true
-        projectSlug = "compressium"
-
-        changelog = file("CHANGELOG.md").text
         changelogType = "markdown"
     }
 }
