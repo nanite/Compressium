@@ -9,7 +9,7 @@ import java.util.stream.Collectors;
 
 public class CompressiumLanguageProvider extends LanguageProvider {
     public CompressiumLanguageProvider(PackOutput output, String locale) {
-        super(output, Compressium.MODID, locale);
+        super(output, locale);
     }
 
     @Override

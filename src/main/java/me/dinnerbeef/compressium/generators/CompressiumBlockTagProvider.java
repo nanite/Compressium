@@ -16,7 +16,7 @@ import java.util.function.Supplier;
 public class CompressiumBlockTagProvider extends BlockTagsProvider {
 
     public CompressiumBlockTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, lookupProvider, Compressium.MODID);
+        super(output, lookupProvider);
     }
 
     private <T extends Enum<?>> void addTagFromList(T[] values, TagKey<Block> tag) {

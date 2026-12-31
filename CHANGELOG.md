@@ -1,5 +1,9 @@
 # Changelog
 
+## 26.4.1.0
+### Changed
+- Update to 26.4.1
+
 ## 26.3.0.0
 ### Changed
 - Update to 26.3
