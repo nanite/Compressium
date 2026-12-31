@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "compressium:iron/compact/iron_3"
+        "recipes": "compressium:iron/compact/iron_3"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

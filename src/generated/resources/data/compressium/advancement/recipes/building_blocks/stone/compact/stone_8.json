@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "compressium:stone/compact/stone_8"
+        "recipes": "compressium:stone/compact/stone_8"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

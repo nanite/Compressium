@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "compressium:clay/compact/clay_1"
+        "recipes": "compressium:clay/compact/clay_1"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

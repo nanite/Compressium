@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "compressium:lapis/uncraft/lapis_3"
+        "recipes": "compressium:lapis/uncraft/lapis_3"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "compressium:copper/compact/copper_5"
+        "recipes": "compressium:copper/compact/copper_5"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

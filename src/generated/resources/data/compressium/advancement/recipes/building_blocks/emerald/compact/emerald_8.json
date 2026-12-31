@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "compressium:emerald/compact/emerald_8"
+        "recipes": "compressium:emerald/compact/emerald_8"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

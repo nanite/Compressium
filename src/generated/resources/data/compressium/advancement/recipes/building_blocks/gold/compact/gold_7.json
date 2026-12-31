@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "compressium:gold/compact/gold_7"
+        "recipes": "compressium:gold/compact/gold_7"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

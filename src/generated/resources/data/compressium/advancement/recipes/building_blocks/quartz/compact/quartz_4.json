@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "compressium:quartz/compact/quartz_4"
+        "recipes": "compressium:quartz/compact/quartz_4"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

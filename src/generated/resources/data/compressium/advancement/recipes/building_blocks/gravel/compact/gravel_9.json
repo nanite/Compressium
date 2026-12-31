@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "compressium:gravel/compact/gravel_9"
+        "recipes": "compressium:gravel/compact/gravel_9"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

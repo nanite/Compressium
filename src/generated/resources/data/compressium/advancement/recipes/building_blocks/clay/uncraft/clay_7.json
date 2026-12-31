@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "compressium:clay/uncraft/clay_7"
+        "recipes": "compressium:clay/uncraft/clay_7"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

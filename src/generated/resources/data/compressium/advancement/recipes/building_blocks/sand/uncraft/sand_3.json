@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "compressium:sand/uncraft/sand_3"
+        "recipes": "compressium:sand/uncraft/sand_3"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

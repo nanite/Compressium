@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "compressium:deepslate/uncraft/deepslate_5"
+        "recipes": "compressium:deepslate/uncraft/deepslate_5"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

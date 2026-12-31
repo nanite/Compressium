@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "compressium:stone/uncraft/stone_6"
+        "recipes": "compressium:stone/uncraft/stone_6"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

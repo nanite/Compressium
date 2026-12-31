@@ -37,6 +37,7 @@ public class Compressium {
         BLOCKS.register(modEventBus);
         COMPRESSIUM_TAB.register(modEventBus);
         modEventBus.addListener(CompressiumDataGenerator::dataClient);
+        modEventBus.addListener(CompressiumDataGenerator::dataRegistries);
 
         registerBlocks();
     }

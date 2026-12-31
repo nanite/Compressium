@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "compressium:iron/uncraft/iron_6"
+        "recipes": "compressium:iron/uncraft/iron_6"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

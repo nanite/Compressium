@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "compressium:endstone/uncraft/endstone_6"
+        "recipes": "compressium:endstone/uncraft/endstone_6"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

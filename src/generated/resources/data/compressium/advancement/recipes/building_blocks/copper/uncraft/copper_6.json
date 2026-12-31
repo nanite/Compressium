@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "compressium:copper/uncraft/copper_6"
+        "recipes": "compressium:copper/uncraft/copper_6"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

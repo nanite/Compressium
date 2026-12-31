@@ -1,5 +1,9 @@
 # Changelog
 
+## 26.3.0.0
+### Changed
+- Update to 26.3
+
 ## 26.2.0.1
 ### Fixed
 - Fixed the build pipeline

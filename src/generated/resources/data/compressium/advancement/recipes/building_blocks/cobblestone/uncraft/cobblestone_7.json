@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "compressium:cobblestone/uncraft/cobblestone_7"
+        "recipes": "compressium:cobblestone/uncraft/cobblestone_7"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

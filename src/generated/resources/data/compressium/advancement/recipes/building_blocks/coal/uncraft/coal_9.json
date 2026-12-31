@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "compressium:coal/uncraft/coal_9"
+        "recipes": "compressium:coal/uncraft/coal_9"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

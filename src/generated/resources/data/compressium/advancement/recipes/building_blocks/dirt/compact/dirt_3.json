@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "compressium:dirt/compact/dirt_3"
+        "recipes": "compressium:dirt/compact/dirt_3"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

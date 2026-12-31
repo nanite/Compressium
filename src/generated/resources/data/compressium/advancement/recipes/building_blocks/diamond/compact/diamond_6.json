@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "compressium:diamond/compact/diamond_6"
+        "recipes": "compressium:diamond/compact/diamond_6"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

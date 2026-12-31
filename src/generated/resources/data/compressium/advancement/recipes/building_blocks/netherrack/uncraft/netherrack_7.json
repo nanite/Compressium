@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "compressium:netherrack/uncraft/netherrack_7"
+        "recipes": "compressium:netherrack/uncraft/netherrack_7"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
