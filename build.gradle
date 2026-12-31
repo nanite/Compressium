@@ -143,13 +143,6 @@ publishMods {
     modLoaders.add("neoforge")
     changelog = releaseNotes
 
-    github {
-        accessToken = providers.environmentVariable("GITHUB_TOKEN")
-        repository = "nanite/Compressium"
-        tagName = "v${project.version}"
-        commitish = providers.environmentVariable("GITHUB_SHA").orElse(minecraft_version)
-    }
-
     curseforge {
         projectId = curseforge_id
         projectSlug = "compressium"
